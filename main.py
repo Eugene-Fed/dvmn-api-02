@@ -1,11 +1,14 @@
 import requests
+import os
+from dotenv import load_dotenv
 
 USER_PROFILE_URL = r'https://clc.li/api/account'
 
 
 def main():
+    load_dotenv()
+    api_key = os.getenv("API_KEY")
     headers = {}
-    print("Hello from dvmn-api-02!")
 
 
 if __name__ == "__main__":
