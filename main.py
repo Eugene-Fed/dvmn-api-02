@@ -5,7 +5,6 @@ from dotenv import load_dotenv
 from urllib.parse import urlparse
 
 USER_PROFILE_API_URL = r"https://clc.li/api/account"
-SHORT_LINK_API_URL = r"https://clc.li/api/url/add"
 DEFAULT_URL_FOR_SHORT = r"https://google.com"
 
 
@@ -20,6 +19,27 @@ def strip_url(url: str) -> str:
 
 
 def shorten_url(url: str, token: str) -> str:
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json"
+    }
+
+    payload = {"url": url}
+    response = requests.post(
+        r"https://clc.li/api/url/add",
+        headers=headers,
+        json=payload
+    )
+    response.raise_for_status()
+    response_data = response.json()
+
+    if response_data["error"]:
+        raise requests.exceptions.HTTPError(response_data.get("message"))
+
+    return response.json()["shorturl"]
+
+
+def count_clicks(path: str, token: str) -> str:
     headers = {
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json"
