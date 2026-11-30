@@ -45,14 +45,14 @@ def load_urls_stats(token: str, limit=0) -> json:
         "Content-Type": "application/json"
     }
     if limit:
-        params={"limit": limit}
+        payload={"limit": limit}
     else:
-        params={}
+        payload={}
 
     response = requests.get(
         r"https://clc.li/api/urls",
         headers=headers,
-        data=params
+        params=payload
     )
     response.raise_for_status()
     url_full_stats = response.json()["data"]["urls"]
@@ -72,18 +72,17 @@ def load_urls_stats(token: str, limit=0) -> json:
     return url_short_stats
 
 
-
 def count_clicks(url_path: str, token: str) -> int:
     headers = {
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json"
     }
 
-    params = {"short": url_path}
+    payload = {"short": url_path}
     response = requests.get(
         r"https://clc.li/api/urls",
         headers=headers,
-        data=params
+        params=payload
     )
     response.raise_for_status()
     response_data = response.json()
@@ -92,7 +91,7 @@ def count_clicks(url_path: str, token: str) -> int:
     if response_data["error"]:
         raise requests.exceptions.HTTPError(response_data.get("message"))
 
-    return response.json()["urls"][0]["clicks"]
+    return response.json()["data"]["clicks"]
 
 
 def main():
@@ -111,6 +110,10 @@ def main():
     try:
         stats = load_urls_stats(token=api_key)
         print(f"Ссылки: \n{get_pretty_json(stats)}")
+
+        clicks_count = count_clicks(url_path="https://clc.li/GgfdsiKb", token=api_key)
+        print(f"Short link 'https://clc.li/GgfdsiKb' has {clicks_count} clicks")
+
     except requests.exceptions.HTTPError as e:
         print(e)
 
