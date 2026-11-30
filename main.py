@@ -24,8 +24,10 @@ def main():
     load_dotenv()
     api_key = os.getenv("API_KEY")
 
-    headers = {"Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json"}
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json"
+    }
 
     url_for_short = \
         input("Set URL to get short one and press 'Enter': ").strip() \
@@ -34,6 +36,7 @@ def main():
     short_url = shorten_url(url_for_short, headers=headers)
 
     print(short_url)
+
 
 if __name__ == "__main__":
     main()
